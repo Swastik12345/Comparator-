@@ -1,0 +1,17 @@
+module tb();
+  reg [2:0]a,b;
+  wire g,l,e;
+  
+  comp c1(a,b,g,l,e);
+  
+  initial begin
+    repeat(10) begin
+      a=$random();
+      b=$random();
+      #2;
+    end
+  end
+  initial begin
+    $monitor($time,"a=%0d,b=%0d,g=%0b,l=%0b,e=%0b",a,b,g,l,e);
+  end
+endmodule
