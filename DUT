@@ -1,0 +1,41 @@
+// Code your design here
+module comp(input a,b,output g,l,e);
+  reg [2:0]a,b;
+  reg g,l,e;
+  
+ /* always @(a or b)begin
+    g=0;l=0;e=0;
+    if(a>b) begin
+      g=1;end
+    else if(a<b) begin
+      l=1;end
+    else begin
+      e=1;end
+   // $display($time," DUT a=%0d,b=%0d,g=%0b,l=%0b,e=%0b",a,b,g,l,e);
+  end*/
+  
+  always@(a or b)begin
+    g=0;l=0;e=0;
+    if(a[2]>b[2]) begin
+      g=1;end
+    else if(a[2]<b[2])begin
+      l=1;end
+    else begin
+      if(a[1]>b[1])begin
+        g=1;end
+       else if(a[1]<b[1])begin
+        l=1;end
+    
+        else begin 
+           if(a[0]>b[0])begin
+            g=1;end
+            else if(a[0]<b[0])begin
+             l=1;end
+           else begin
+             e=1;end
+       
+       
+     end
+    end
+  end    
+endmodule
